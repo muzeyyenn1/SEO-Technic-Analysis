@@ -1,0 +1,320 @@
+{
+  "name": "SEO Teknik Analiz",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "SEO Teknik Analiz",
+        "formDescription": "URL",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "URL",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Mail adresi girilsin",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Hangi web sitesi?"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -176,
+        -128
+      ],
+      "id": "22494d49-cc94-4cf1-867e-806b25b533df",
+      "name": "On form submission",
+      "webhookId": "c68a615c-bdda-4d15-9a6d-7117f67e1a62"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.URL }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        96,
+        -128
+      ],
+      "id": "88c41881-14b2-4e7c-9c18-971702ff98e0",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Technical SEO Infrastructure:\n\nRobots.txt presence and accuracy\n\nXML Sitemap presence and configuration\n\nSitemap indexability\n\nCanonical tag usage\n\n301 / 302 redirect check\n\nHTTP → HTTPS redirect status\n\nwww / non-www version standardization\n\n404 and soft 404 errors\n\nBroken link check\n\nSEO compatibility of URL structure\n\nParameterized URL check\n\nOn-Page Technical SEO:\n\nTitle tag length, uniqueness, and optimization\n\nMeta description suitability\n\nH1 tag check (single and correct usage)\n\nHeading hierarchy (H1-H6 structure)\n\nALT tag usage in images\n\nInternal linking structure\n\nAnchor text optimization\n\nDuplicate content risk\n\nPerformance & Core Web Vitals:\n\nEstimated page load time\n\nLCP assessment\n\nCLS assessment\n\nINP assessment\n\nImage optimization status\n\nCSS/JS minify and compression\n\nLazy loading usage\n\nCache mechanism\n\nMobile Compatibility:\n\nResponsive design status\n\nMobile UX issues\n\nMobile speed assessment\n\nViewport configuration\n\nTechnical Security:\n\nSSL certificate status\n\nMixed content error\n\nSecurity headers (HSTS, CSP, X-Frame-Options, etc.)\n\nStructured Data (Schema):\n\nOrganization schema\n\nBreadcrumb schema\n\nArticle schema\n\nJSON-LD usage\n\nStructured data errors\n\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        432,
+        -320
+      ],
+      "id": "fda826c1-d049-48ca-989c-34c3930eb305",
+      "name": "Teknik"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        432,
+        -160
+      ],
+      "id": "9c88640c-0c63-46fa-bb14-027efecb28e1",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "er1NcvWvCdTYnvK7",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Content relevance and topical coverage\n\nKeyword optimization and semantic depth\n\nContent structure (headings, readability, hierarchy)\n\nContent uniqueness and duplication risks\n\nInternal linking quality\n\nE-E-A-T signals (expertise, authority, trust)\n\nAcademic and institutional content clarity\n\nContent gaps and missing high-value topics",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        448,
+        96
+      ],
+      "id": "9adc5141-90e2-4b57-a3fe-be5804c6134f",
+      "name": "icerik"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        400,
+        256
+      ],
+      "id": "64c520e9-f604-4181-bd37-92c44b34e908",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "er1NcvWvCdTYnvK7",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        880,
+        -128
+      ],
+      "id": "42e3bc22-0c64-49a2-a52c-f638c112f0b4",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "output"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1104,
+        -144
+      ],
+      "id": "52e0d7f0-6fb4-4d50-9657-2895436d38b5",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "mode": "markdownToHtml",
+        "markdown": "=Teknik Analiz \n {{ $json.output[0] }}\n\nİçerik Analizi\n{{ $json.output[1] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.markdown",
+      "typeVersion": 1,
+      "position": [
+        1296,
+        -128
+      ],
+      "id": "8fa9fe17-e860-4f18-ba83-f7b2a0a09427",
+      "name": "Markdown"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json['Mail adresi girilsin'] }}",
+        "subject": "=SEO Teknik Analiz Sonucu  {{ $('On form submission').item.json.URL }}",
+        "message": "={{ $json.data }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1504,
+        -128
+      ],
+      "id": "e8dc9339-2116-4b6b-a8ce-18b9ecba93f3",
+      "name": "Send a message",
+      "webhookId": "2726fb1a-2158-45a2-8ecc-df7ebd31b76d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BR9O9bgZxvJpLJg3",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Teknik",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "icerik",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Teknik",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "icerik",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Teknik": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "icerik": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "38ae87ed-46d7-4b2c-b69d-74e1bc2c0f4b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8e5f42fadb477007d49afea7a389d203e9e5ba049dbf1a77086c63bfed978d03"
+  },
+  "id": "YINuCzGpH3QysCta",
+  "tags": []
+}
